@@ -90,14 +90,24 @@ public class Main {
 
         //Comparison: Pass List with loops.
 
-        List<Student> passList = new ArrayList<>();
+        //Loops:
+        List<Student> passListLoop = new ArrayList<>();
 
         for(Student s : students){
-            if(s.getGrade() >= 60) passList.add(s);
+            if(s.getGrade() >= 60) passListLoop.add(s);
         }
 
         System.out.println("Using Loops: Passed Students:");
-        System.out.println(passList);
+        System.out.println(passListLoop);
+
+        //Streams:
+
+        List<Student> passListStream = students.stream().filter(g -> g.getGrade() >= 60).collect(Collectors.toList());
+
+        System.out.println("Using Streams: Passed Students:"); // map
+        System.out.println(passListStream);
+
+
 
 
     }
